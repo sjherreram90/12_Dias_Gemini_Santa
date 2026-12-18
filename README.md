@@ -1,6 +1,8 @@
 # La Correspondencia de Santa
 
-Aplicación web en Next.js (App Router) desplegada en Cloud Run, con respuestas de Gemini y memoria persistente en Cloud Firestore.
+Aplicacion creada para el bootcamp de 12 Dias de Gimini  de codigo facilito, se creo con mucho gusto y tratando de peronalizar para que reflejara mucho de mi.
+
+Agradezco la oportunidad que nos dieron  con esto, fue muy productivo y espero tengamos nuevas oportudes de aprender
 
 - **URL en producción:** (https://correspondencia-santa-484135227719.us-central1.run.app/)
 - **Servicio de datos:** Cloud Firestore (modo Native,base `(default)`  colección `cartas`)
