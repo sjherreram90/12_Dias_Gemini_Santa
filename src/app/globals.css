@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf7ff;
+  --bg-card: #ffffff;
+  --ink-primary: #1e1035;
+  --ink-secondary: #4c3a69;
+  --bts-purple: #6d28d9;
+  --bts-purple-deep: #4c1d95;
+  --bts-lavender: #ede9fe;
+  --holiday-gold: #d97706;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Borde postal clásico con temática Borahae (púrpura BTS y dorado navideño) */
+.borde-postal-borahae {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #6d28d9 0px,
+    #6d28d9 12px,
+    #faf7ff 12px,
+    #faf7ff 20px,
+    #d97706 20px,
+    #d97706 32px,
+    #faf7ff 32px,
+    #faf7ff 40px
+  );
+}
+
+/* Animación sutil de nieve acelerada por GPU (transform + opacity) */
+@keyframes caida-nieve {
+  0% {
+    transform: translate3d(0, -6vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--copo-opacity, 0.45);
+  }
+  90% {
+    opacity: var(--copo-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 16px), 106vh, 0);
+    opacity: 0;
+  }
+}
+
+.copo-nieve {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  animation-name: caida-nieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.copo-nieve-punto {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.55) 0%,
+    rgba(196, 181, 253, 0.35) 65%,
+    transparent 100%
+  );
+}
+
+.copo-nieve-simbolo {
+  color: #7c3aed;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copo-nieve {
+    animation: none;
+    top: var(--static-top, 20%);
+    opacity: calc(var(--copo-opacity, 0.4) * 0.75);
+  }
+}
+
+/* Brillo de estrella lila, luces del árbol y nariz lila de los renos */
+@keyframes pulso-brillo-lila {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes parpadeo-luz-arbol {
+  0%,
+  100% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 2px rgba(192, 132, 252, 0.7));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgba(192, 132, 252, 1))
+      drop-shadow(0 0 12px rgba(168, 85, 247, 0.85));
+  }
+}
+
+.estrella-lila-brillo,
+.nariz-lila-brillo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulso-brillo-lila 2.4s ease-in-out infinite;
+}
+
+.estrella-lila-forma {
+  filter: drop-shadow(0 0 5px rgba(216, 180, 254, 0.95))
+    drop-shadow(0 0 11px rgba(168, 85, 247, 0.8));
+}
+
+.nariz-lila-forma {
+  filter: drop-shadow(0 0 5px rgba(216, 180, 254, 0.95))
+    drop-shadow(0 0 10px rgba(147, 51, 234, 0.85));
+}
+
+.luz-arbol-parpadeo {
+  animation: parpadeo-luz-arbol 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estrella-lila-brillo,
+  .nariz-lila-brillo,
+  .luz-arbol-parpadeo {
+    animation: none;
+    opacity: 0.95;
+  }
+}
